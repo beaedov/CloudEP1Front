@@ -1,0 +1,6 @@
+<h1>{{ title }}</h1>
+
+<button *ngIf="!isLoggedIn()" (click)="login()">Iniciar sesión</button>
+<button *ngIf="isLoggedIn()" (click)="logout()">Cerrar sesión</button>
+
+<router-outlet></router-outlet>

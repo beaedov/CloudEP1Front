@@ -1,0 +1,17 @@
+# Dependencias
+/node_modules
+
+# Compilados
+/dist
+/out-tsc
+
+# Entorno
+.angular/cache
+
+# Editor
+.vscode/
+.idea/
+
+# Sistema
+.DS_Store
+Thumbs.db
