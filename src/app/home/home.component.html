@@ -1,1 +1,13 @@
-<p>home works!</p>
+<h2>Crear pedido</h2>
+<input [(ngModel)]="nuevo.cliente" placeholder="Cliente">
+<input [(ngModel)]="nuevo.producto" placeholder="Producto">
+<input [(ngModel)]="nuevo.cantidad" type="number" min="1">
+<button (click)="crear()">Crear</button>
+<p>{{ mensaje }}</p>
+
+<h2>Pedidos</h2>
+<ul>
+  <li *ngFor="let p of pedidos">
+    #{{ p.id }} - {{ p.cliente }} - {{ p.producto }} x{{ p.cantidad }} ({{ p.estado }})
+  </li>
+</ul>
