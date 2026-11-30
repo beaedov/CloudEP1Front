@@ -18,6 +18,11 @@ export class AppComponent {
     return this.msal.instance.getAllAccounts().length > 0;
   }
 
+  usuario(): string {
+    const cuenta = this.msal.instance.getAllAccounts()[0];
+    return cuenta ? (cuenta.name || cuenta.username) : '';
+  }
+
   login(): void {
     this.msal.loginRedirect();
   }

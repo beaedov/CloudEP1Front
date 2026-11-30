@@ -1,6 +1,12 @@
-<h1>{{ title }}</h1>
+<header class="barra">
+  <h1>{{ title }}</h1>
+  <div>
+    <span *ngIf="isLoggedIn()">Conectado como <b>{{ usuario() }}</b></span>
+    <button *ngIf="!isLoggedIn()" (click)="login()">Iniciar sesión</button>
+    <button *ngIf="isLoggedIn()" (click)="logout()">Cerrar sesión</button>
+  </div>
+</header>
 
-<button *ngIf="!isLoggedIn()" (click)="login()">Iniciar sesión</button>
-<button *ngIf="isLoggedIn()" (click)="logout()">Cerrar sesión</button>
-
-<router-outlet></router-outlet>
+<main>
+  <router-outlet></router-outlet>
+</main>

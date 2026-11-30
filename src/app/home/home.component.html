@@ -1,13 +1,35 @@
-<h2>Crear pedido</h2>
-<input [(ngModel)]="nuevo.cliente" placeholder="Cliente">
-<input [(ngModel)]="nuevo.producto" placeholder="Producto">
-<input [(ngModel)]="nuevo.cantidad" type="number" min="1">
-<button (click)="crear()">Crear</button>
-<p>{{ mensaje }}</p>
+<section class="card">
+  <h2>Crear pedido</h2>
+  <div class="form">
+    <input [(ngModel)]="nuevo.cliente" placeholder="Cliente">
+    <input [(ngModel)]="nuevo.producto" placeholder="Producto">
+    <input [(ngModel)]="nuevo.cantidad" type="number" min="1">
+    <button (click)="crear()">Crear</button>
+  </div>
+  <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
+</section>
 
-<h2>Pedidos</h2>
-<ul>
-  <li *ngFor="let p of pedidos">
-    #{{ p.id }} - {{ p.cliente }} - {{ p.producto }} x{{ p.cantidad }} ({{ p.estado }})
-  </li>
-</ul>
+<section class="card">
+  <h2>Pedidos <button class="secundario" (click)="cargar()">Actualizar</button></h2>
+  <table *ngIf="pedidos.length; else vacio">
+    <thead>
+      <tr><th>#</th><th>Cliente</th><th>Producto</th><th>Cantidad</th><th>Estado</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of pedidos">
+        <td>{{ p.id }}</td>
+        <td>{{ p.cliente }}</td>
+        <td>{{ p.producto }}</td>
+        <td>{{ p.cantidad }}</td>
+        <td>{{ p.estado }}</td>
+        <td><button class="peligro" (click)="eliminar(p.id)">Eliminar</button></td>
+      </tr>
+    </tbody>
+  </table>
+  <ng-template #vacio><p>No hay pedidos.</p></ng-template>
+</section>
+
+<section class="card">
+  <h2>Métricas (Kafka) <button class="secundario" (click)="verMetricas()">Ver métricas</button></h2>
+  <pre *ngIf="metricas">{{ metricas | json }}</pre>
+</section>

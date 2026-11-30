@@ -6,7 +6,9 @@ export function msalInstanceFactory(): IPublicClientApplication {
     auth: {
       clientId: environment.azure.clientId,
       authority: environment.azure.authority,
-      redirectUri: environment.azure.redirectUri
+      // La misma dirección donde está publicada la página (localhost o AWS).
+      // Debe estar registrada como URI de redirección SPA en Entra ID.
+      redirectUri: window.location.origin
     },
     cache: {
       cacheLocation: 'localStorage'

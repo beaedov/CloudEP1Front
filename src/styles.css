@@ -3,3 +3,6 @@ body {
   font-family: Arial, sans-serif;
   margin: 2rem;
 }
+body { background: #f7f7f9; }
+.barra { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.barra span { margin-right: 12px; }
