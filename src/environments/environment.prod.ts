@@ -10,5 +10,5 @@ export const environment = {
     ]
   },
   // URL del API Gateway de AWS (API Manager). Reemplazar por la "Invoke URL" del stage, SIN "/" al final.
-  apiBaseUrl: 'https://REEMPLAZAR.execute-api.us-east-1.amazonaws.com'
+  apiBaseUrl: 'https://jr53kt9qr1.execute-api.us-east-1.amazonaws.com'
 };
