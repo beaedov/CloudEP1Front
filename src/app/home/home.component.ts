@@ -53,7 +53,6 @@ export class HomeComponent implements OnInit {
     });
   }
 
-  // Métricas calculadas por ms-reporteria a partir de los eventos de Kafka
   verMetricas(): void {
     this.http.get(`${this.api}/reportes/metricas`).subscribe({
       next: (d) => this.metricas = d,

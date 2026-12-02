@@ -1,4 +1,3 @@
-// Configuración local (ng serve)
 export const environment = {
   production: false,
   azure: {

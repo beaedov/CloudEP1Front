@@ -1,4 +1,3 @@
-// Configuración para el despliegue en AWS (se usa con: ng build --configuration production)
 export const environment = {
   production: true,
   azure: {
@@ -9,6 +8,5 @@ export const environment = {
       'api://evaluacion1cloud.onmicrosoft.com/pedidos360/Pedidos.Create'
     ]
   },
-  // URL del API Gateway de AWS (API Manager). Reemplazar por la "Invoke URL" del stage, SIN "/" al final.
   apiBaseUrl: 'https://jr53kt9qr1.execute-api.us-east-1.amazonaws.com'
 };
